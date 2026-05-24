@@ -2,6 +2,8 @@
 
 Simple local AI Discord bot with GUI support, Ollama/LM Studio integration and Vision support.
 
+<img src="GUI Interface.png" width="60%"> <img src="Discord Image Vision.png" width="40%"> 
+
 ---
 
 ## ✨ Features
