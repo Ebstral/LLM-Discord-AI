@@ -1,56 +1,109 @@
 # LMS-Discord-AI
 
-## 🌟 Key Advantages
-* **GUI Management**: A user-friendly CustomTkinter window with live logs and bot status.
+Simple local AI Discord bot with GUI support, Ollama/LM Studio integration and Vision support.
 
-* **Hardware Monitoring**: Built-in tracking of VRAM usage and GPU Temperature (perfect for keeping an eye on your hardware during inference).
+---
 
-* **Vision Support**: Analyze images and photos by using Vision-enabled models locally.
+## ✨ Features
+- Easy GUI management
+- Ollama support
+- LM Studio support
+- Vision/Image support
+- Queue system
+- Config-based settings
+- VRAM & GPU monitoring
+- System prompt support
+- Automatic dependency installation
 
-* **Identity Awareness**: The bot recognizes user nicknames and provides personalized interactions.
+---
 
-* **Plug & Play**: Automated dependency installation via a single .bat file-no manual terminal setup required.
+## ⚙️ Supported Backends
+Currently supported:
+- Ollama
+- LM Studio
 
-## ⚙️ LM Studio Configuration
-### To connect the bot to your AI model, follow these steps:
+Switch backend inside `config.json`:
 
-1. Open **LM Studio** and load your desired model.
-
-2. Go to the **Local Server** tab (the ```<->``` icon).
-
-3. In the right sidebar, ensure that:
-
-  *   **Port** is set to ```1234``` (must match your config.json).
-
-  *   **CORS** is toggled **ON**.
-
-Click **Start Server**.
-
-## 🧠 Adjusting Memory & Tokens
-You can easily customize how the bot "thinks" and "remembers" inside the ```nebot.py``` file:
-
-### 1. Context Memory (How much it remembers)
-Locate this line in the ```process_ai_request``` function:
-
-```Python
-context = chat_histories[user_id][-5:]
+```json
+"backend": "ollama"
 ```
-* **Modification**: Change ```-5``` to any number (e.g., ```-10```). This determines how many previous messages the bot keeps in its "head."
 
-## 2. Response Length & Creativity
-Locate the API call section:
+---
 
-```Python
-max_tokens=4096,
-temperature=0.7
+## 🧠 Configuration
+Everything is configured through `config.json`.
+
+Example:
+
+```json
+"generation": {
+  "temperature": 0.7,
+  "max_tokens": 4096,
+  "stream": true
+}
 ```
-* **max_tokens**: Limits the length of the bot's response. Lower it to ```1024``` if you prefer shorter, snappier answers.
 
-* **temperature**: Controls randomness. Use ```0.2``` for factual/strict answers or ```1.2``` for creative/chaotic ones.
+You can configure:
+- AI settings
+- memory limits
+- queue system
+- Discord behaviour
+- system prompt
+- backend selection
 
-## 🛠️ Quick Start
-1. Rename ```config.example.json``` to ```config.json``` and paste your Discord Token.
+No need to edit Python files anymore.
 
-2. Start the server in **LM Studio**.
+---
 
-3. Run ```run.bat``` - it will automatically handle library installations and launch the interface.
+## 🤖 Ollama Setup
+1. Install Ollama
+2. Open terminal
+3. Download a model:
+
+```bash
+ollama pull llama3
+```
+
+4. Run the model:
+
+```bash
+ollama run llama3
+```
+
+5. Start the bot
+
+Default Ollama API:
+
+```text
+http://localhost:11434/v1
+```
+
+---
+
+## 💻 LM Studio Setup
+1. Open LM Studio
+2. Load a model
+3. Open the Local Server tab
+4. Start server on port `1234`
+
+Default API:
+
+```text
+http://127.0.0.1:1234/v1
+```
+
+---
+
+## 🚀 Quick Start
+1. Rename `config.example.json` → `config.json`
+2. Paste your Discord token
+3. Choose backend
+4. Run:
+
+```bash
+run.bat
+```
+
+The script will automatically install dependencies and launch the GUI.
+
+---
