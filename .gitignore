@@ -216,5 +216,7 @@ __marimo__/
 
 config.json
 
+desktop.ini
+
 # Streamlit
 .streamlit/secrets.toml
