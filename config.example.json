@@ -33,5 +33,22 @@
     "allow_mentions": true
   },
 
+  "tts": {
+    "enabled": true,
+    "tts_provider": "edge",
+    "edge_voice": "ru-RU-DmitryNeural",
+
+    "piper_model":"ru_RU-dmitri-medium",
+
+    "kokoro_voice": "af_bella",
+    "kokoro_lang": "en-us",
+
+    "auto_download_models": true,
+
+    "output_format": "ogg",
+
+    "max_length": 500
+  },
+
    "system_prompt": ""
 }
