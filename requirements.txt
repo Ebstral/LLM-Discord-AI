@@ -4,3 +4,7 @@ customtkinter
 psutil
 pynvml
 httpx
+edge-tts
+piper-tts
+kokoro-onnx
+soundfile
