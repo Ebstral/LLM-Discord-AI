@@ -18,7 +18,7 @@ class App(ctk.CTk):
     def __init__(self):
         super().__init__()
 
-        self.title("LMS Discord AI v2.0.0 (stable)")
+        self.title("LLM Discord AI (feat/tts-support) (beta)")
         self.geometry("1000x650")
         self.minsize(1000, 650)
         ctk.set_appearance_mode("dark")
